@@ -1,0 +1,108 @@
+# Options added on top of x86_64 defconfig. Last value wins before olddefconfig.
+# CONFIG_MODULES is not set
+CONFIG_DEBUG_INFO_NONE=y
+# CONFIG_DEBUG_INFO_BTF is not set
+CONFIG_EFI=y
+# Root filesystems the installer can create
+CONFIG_EXT4_FS=y
+CONFIG_BTRFS_FS=y
+CONFIG_EFI_STUB=y
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_RD_GZIP=y
+# Kernel image compression: zstd decompresses much faster than gzip.
+CONFIG_KERNEL_ZSTD=y
+# CONFIG_KERNEL_GZIP is not set
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+CONFIG_PROC_FS=y
+CONFIG_SYSFS=y
+CONFIG_TMPFS=y
+CONFIG_BINFMT_ELF=y
+CONFIG_BINFMT_SCRIPT=y
+CONFIG_VT=y
+CONFIG_VT_CONSOLE=y
+CONFIG_FB=y
+CONFIG_FRAMEBUFFER_CONSOLE=y
+# Console must survive i915 taking over the firmware framebuffer.
+CONFIG_DRM_CLIENT_SELECTION=y
+CONFIG_DRM_FBDEV_EMULATION=y
+CONFIG_DRM_EFIDRM=y
+# Built-in cmdline: no bootloader is involved (kernel EFI stub only).
+CONFIG_CMDLINE_BOOL=y
+CONFIG_CMDLINE="console=tty0 console=ttyS0 rdinit=/init panic=-1 quiet"
+CONFIG_INPUT=y
+CONFIG_INPUT_KEYBOARD=y
+CONFIG_KEYBOARD_ATKBD=y
+CONFIG_SERIO=y
+CONFIG_SERIO_I8042=y
+CONFIG_HID=y
+CONFIG_HID_GENERIC=y
+CONFIG_USB_SUPPORT=y
+CONFIG_USB=y
+CONFIG_USB_XHCI_HCD=y
+CONFIG_USB_HID=y
+
+# --- hardware: taken from the machine this is built on ---
+# build.sh runs "make localyesconfig" first: every driver the running kernel
+# has loaded (which is exactly the hardware present) becomes built in, the
+# rest stays off. Nothing here names a machine.
+# Core pieces a normal boot needs that are not modules at build time.
+CONFIG_WLAN=y
+CONFIG_CFG80211=y
+CONFIG_MAC80211=y
+CONFIG_RFKILL=y
+CONFIG_DRM=y
+CONFIG_DRM_SIMPLEDRM=y
+CONFIG_BACKLIGHT_CLASS_DEVICE=y
+CONFIG_SOUND=y
+CONFIG_SND=y
+CONFIG_SND_PCI=y
+CONFIG_SND_HDA=y
+CONFIG_SND_HDA_INTEL=y
+CONFIG_SND_HDA_GENERIC=y
+CONFIG_SND_HDA_CODEC_REALTEK=y
+CONFIG_SND_HDA_CODEC_HDMI=y
+CONFIG_SND_HDA_I915=y
+CONFIG_SND_SOC=y
+CONFIG_ACPI_AC=y
+CONFIG_ACPI_BATTERY=y
+CONFIG_ACPI_THERMAL=y
+CONFIG_ACPI_FAN=y
+CONFIG_ACPI_VIDEO=y
+CONFIG_X86_INTEL_PSTATE=y
+CONFIG_THERMAL=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_DRV_CMOS=y
+CONFIG_ACPI_WMI=y
+CONFIG_ACPI_PLATFORM_PROFILE=y
+
+# QEMU test harness (tools/qemu-boot.sh): virtio disk/net and its e1000 NIC.
+CONFIG_VIRTIO=y
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_BLK=y
+CONFIG_VIRTIO_NET=y
+CONFIG_NET_VENDOR_INTEL=y
+CONFIG_E1000=y
+CONFIG_E1000E=y
+
+# --- low idle RAM ---
+# -Os instead of -O2: a few MB less code, which is a few MB less resident.
+# CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE is not set
+CONFIG_CC_OPTIMIZE_FOR_SIZE=y
+# Not features the machine uses, and not debug plumbing. Everything here is
+# still standard Linux; staging out is what removes the remaining megabytes.
+CONFIG_LOG_BUF_SHIFT=14
+# CONFIG_SLUB_DEBUG is not set
+# CONFIG_DEBUG_KERNEL is not set
+# CONFIG_KALLSYMS_ALL is not set
+# CONFIG_MD is not set
+# CONFIG_DEBUG_FS is not set
+# CONFIG_FTRACE is not set
+# CONFIG_KPROBES is not set
+# CONFIG_PERF_EVENTS is not set
+# CONFIG_HUGETLBFS is not set
+# CONFIG_KEXEC is not set
+# CONFIG_CRASH_DUMP is not set
+# CONFIG_SWAP is not set
+# CONFIG_UNWINDER_ORC is not set
+CONFIG_UNWINDER_FRAME_POINTER=y
